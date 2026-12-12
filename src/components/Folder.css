@@ -194,7 +194,20 @@
   border: 1px solid rgba(239, 233, 223, 0.1);
 }
 
-/* Single shared hub folder: fade decorative inner liners once real .skill-card grid expands out */
+/* Single shared hub folder: black inner folders with clear separation & rich dark-brown outer shell */
+.folder-root.folder--single-hub .folder-item {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 18px rgba(0, 0, 0, 0.78);
+}
+
+.folder-root.folder--single-hub[data-variant='solid'] .folder-face-outer {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 218, 0.22),
+    inset 0 0 0 1px rgba(255, 236, 218, 0.08);
+}
+
 .folder-root.folder--single-hub[data-open] .folder-item {
   opacity: 0 !important;
   pointer-events: none;

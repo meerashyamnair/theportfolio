@@ -2646,9 +2646,15 @@ const Folder = ({
         ? 'rgba(0, 0, 0, 0.72)'
         : 'rgba(255, 255, 255, 0.92)',
     '--folder-paper': rgbString(paper),
-    '--folder-paper-ink': rgbString(mixRgb(paper, [0, 0, 0], 0.11)),
-    '--folder-paper-ink-strong': rgbString(mixRgb(paper, [0, 0, 0], 0.28)),
-    '--folder-paper-text': rgbString(mixRgb(paper, [0, 0, 0], 0.72)),
+    '--folder-paper-ink': rgbString(
+      mixRgb(paper, luma(paper) < 0.35 ? [239, 233, 223] : [0, 0, 0], 0.14)
+    ),
+    '--folder-paper-ink-strong': rgbString(
+      mixRgb(paper, luma(paper) < 0.35 ? [239, 233, 223] : [0, 0, 0], 0.3)
+    ),
+    '--folder-paper-text': rgbString(
+      mixRgb(paper, luma(paper) < 0.35 ? [239, 233, 223] : [0, 0, 0], 0.88)
+    ),
     '--folder-w': `${g.w}px`,
     '--folder-h': `${g.h}px`,
     '--folder-tab-h': `${g.tabH}px`,

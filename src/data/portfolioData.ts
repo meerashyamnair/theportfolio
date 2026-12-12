@@ -48,6 +48,10 @@ export interface FavoriteAlbum {
   title: string;
   artist: string;
   coverUrl: string;
+  previewTrack?: string;
+  previewUrl?: string;
+  labelColor?: string;
+  labelAccent?: string;
 }
 
 export interface FavoriteBook {
@@ -386,31 +390,61 @@ export const FAVORITE_ALBUMS: FavoriteAlbum[] = [
     title: 'you seem pretty sad for a girl so in love',
     artist: 'Olivia Rodrigo',
     coverUrl: '/assets/favorites/album-olivia-rodrigo.jpg',
+    previewTrack: 'the cure',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/10/4b/fe104b51-350e-0d09-1293-e8b1bb35c4a0/mzaf_12526264002329817464.plus.aac.p.m4a',
+    labelColor: '#4a253d',
+    labelAccent: '#f3e6cf',
   },
   {
     title: 'Harry Styles',
     artist: 'Harry Styles',
     coverUrl: '/assets/favorites/album-harry-styles.png',
+    previewTrack: 'Sweet Creature',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/01/18/41011809-5d2f-4fea-b8a2-b34a65a1e827/mzaf_9324748603234100318.plus.aac.p.m4a',
+    labelColor: '#6b4c4b',
+    labelAccent: '#f4ece4',
   },
   {
     title: 'For Your Eyez Only',
     artist: 'J. Cole',
     coverUrl: '/assets/favorites/album-for-your-eyez-only.jpg',
+    previewTrack: 'Change',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/d7/d6/efd7d6db-6dec-1fa1-2ea8-eddc0b588ab9/mzaf_4186247589528513876.plus.aac.p.m4a',
+    labelColor: '#2c3035',
+    labelAccent: '#c4a477',
   },
   {
     title: 'Blonde',
     artist: 'Frank Ocean',
     coverUrl: '/assets/favorites/album-blonde.jpg',
+    previewTrack: 'Self Control',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/d5/18/67d5185e-37e4-3e36-d345-0e8075de0407/mzaf_12338821043527808523.plus.aac.p.m4a',
+    labelColor: '#324b3a',
+    labelAccent: '#efe9df',
   },
   {
     title: 'The Stranger',
     artist: 'Billy Joel',
     coverUrl: '/assets/favorites/album-the-stranger.jpg',
+    previewTrack: 'Just the Way You Are',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/a8/77/daa877a9-ea6a-5026-1462-708b22ad1419/mzaf_9295306610003421988.plus.aac.p.m4a',
+    labelColor: '#4e1f22',
+    labelAccent: '#f2e5cb',
   },
   {
     title: 'Graduation',
     artist: 'Kanye West',
     coverUrl: '/assets/favorites/album-graduation.jpg',
+    previewTrack: 'Good Morning',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/53/34/b55334dc-45c3-dcc5-5b0c-b3e880b69785/mzaf_16441568084654417704.plus.aac.p.m4a',
+    labelColor: '#482459',
+    labelAccent: '#e8c47a',
   },
 ];
 

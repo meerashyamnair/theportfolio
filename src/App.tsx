@@ -18,10 +18,9 @@ import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { PersonalPage, ProfessionalPage } from './components/RoutePages';
 import { SkillsSection } from './components/SkillsSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { ExperienceSection } from './components/ExperienceSection';
 import { CredentialsSection } from './components/CredentialsSection';
 import { ContactSection } from './components/ContactSection';
+import { PageEndSignature } from './components/PageEndSignature';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,13 +65,19 @@ export function App() {
     return p === '/professional' || p === '/personal' ? p : '/';
   });
 
-  const navigateRoute = useCallback((nextPath: '/' | '/professional' | '/personal') => {
-    if (window.location.pathname !== nextPath) {
-      window.history.pushState({}, '', nextPath);
-    }
-    setRoute(nextPath);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, []);
+  const navigateRoute = useCallback(
+    (nextPath: '/' | '/professional' | '/personal', hashId?: string) => {
+      const targetUrl = hashId ? `${nextPath}#${hashId}` : nextPath;
+      if (window.location.pathname + window.location.hash !== targetUrl) {
+        window.history.pushState({}, '', targetUrl);
+      }
+      setRoute(nextPath);
+      if (!hashId) {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    },
+    []
+  );
 
   useEffect(() => {
     const onPopState = () => {
@@ -119,25 +124,33 @@ export function App() {
     logoEl.style.transform = `translate3d(${cx - w0 * 0.5}px, ${cy - h0 * 0.5}px, 0) scale(${scale})`;
   }, []);
 
-  const navigateTo = useCallback((sectionId: string) => {
-    if (sectionId === 'home') {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { duration: 1.8 });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+  const navigateTo = useCallback(
+    (sectionId: string) => {
+      if (sectionId === 'home') {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { duration: 1.8 });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
       }
-      return;
-    }
 
-    const target = document.getElementById(sectionId);
-    if (!target) return;
+      const target = document.getElementById(sectionId);
+      if (!target) {
+        if (sectionId === 'projects' || sectionId === 'experience') {
+          navigateRoute('/professional', sectionId);
+        }
+        return;
+      }
 
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -68, duration: 1.35 });
-    } else {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { offset: -68, duration: 1.35 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    [navigateRoute]
+  );
 
   useEffect(() => {
     if (route !== '/') return;
@@ -534,17 +547,10 @@ export function App() {
           <div className="container">
             <div className="section-rule" />
           </div>
-          <ProjectsSection />
-          <div className="container">
-            <div className="section-rule" />
-          </div>
-          <ExperienceSection />
-          <div className="container">
-            <div className="section-rule" />
-          </div>
-          <CredentialsSection />
+          <CredentialsSection showProfessional={false} showInterests={true} />
           <div className="section-rule" />
           <ContactSection onBackToTop={() => navigateTo('home')} />
+          <PageEndSignature />
         </div>
       </main>
     </div>

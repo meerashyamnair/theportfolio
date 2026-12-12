@@ -139,8 +139,8 @@ export function SkillsSection() {
                 label={`Technical Skills · ${visibleCategories.length}`}
                 mode="flap"
                 variant="solid"
-                color="#5a4630"
-                paperColor="#efe9df"
+                color="#3B241C"
+                paperColor="#0A0A0A"
                 tabPosition="center"
                 size={folderSize}
                 openOn="hover"

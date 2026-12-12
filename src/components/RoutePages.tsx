@@ -1,26 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   motion,
   MotionValue,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
 } from 'motion/react';
 import Dither from './Dither';
 import ReflectiveCard from './ReflectiveCard';
-import CardSwap, { Card } from './CardSwap';
+import AlbumRail from './AlbumRail';
 import Bookshelf from './Bookshelf';
+import { ProjectsSection } from './ProjectsSection';
+import { ExperienceSection } from './ExperienceSection';
+import { CredentialsSection } from './CredentialsSection';
 import {
   ABOUT_PILLARS,
-  CERTIFICATIONS,
-  EXPERIENCES,
   FAVORITE_ALBUMS,
   FAVORITE_BOOKS,
   FAVORITE_MOVIES,
   FavoriteMovie,
   PROFILE,
-  PROJECTS,
 } from '../data/portfolioData';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface SubPageProps {
   onBack: () => void;
@@ -58,8 +63,51 @@ function SubPageDither() {
 }
 
 export function ProfessionalPage({ onBack, onSwitch }: SubPageProps) {
+  const pageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 26 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+      });
+    }, root);
+
+    ScrollTrigger.refresh();
+
+    const hashId = window.location.hash.replace(/^#/, '');
+    if (hashId) {
+      requestAnimationFrame(() => {
+        document
+          .getElementById(hashId)
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <div className="editorial-subpage">
+    <div className="editorial-subpage" ref={pageRef}>
       <div className="ambient-grain" aria-hidden="true" />
       <SubPageDither />
 
@@ -122,53 +170,22 @@ export function ProfessionalPage({ onBack, onSwitch }: SubPageProps) {
               ))}
             </div>
           </section>
-
-          <section className="editorial-subpage__section">
-            <h2 className="editorial-subpage__h2">
-              Selected Systems ({PROJECTS.length})
-            </h2>
-            <div className="subpage-grid-2">
-              {PROJECTS.map((proj) => (
-                <article key={proj.id} className="subpage-card">
-                  <div className="project-card__meta">
-                    <span className="project-card__num">{proj.number}</span>
-                    <span className="project-card__domain">{proj.domain}</span>
-                  </div>
-                  <h3 className="subpage-card__title">{proj.title}</h3>
-                  <p className="subpage-card__text">{proj.description}</p>
-                  <div className="project-card__tech">
-                    {proj.technologies.map((t) => (
-                      <span key={t} className="tech-chip">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="editorial-subpage__section">
-            <h2 className="editorial-subpage__h2">
-              Experience &amp; Certifications ({CERTIFICATIONS.length})
-            </h2>
-            <div className="subpage-grid-2">
-              {EXPERIENCES.map((exp) => (
-                <article key={exp.id} className="subpage-card">
-                  <span className="timeline-item__period">{exp.period}</span>
-                  <h3 className="subpage-card__title">
-                    {exp.organization} — {exp.role}
-                  </h3>
-                  <ul className="timeline-item__list">
-                    {exp.highlights.slice(0, 3).map((h) => (
-                      <li key={h}>{h}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </section>
         </div>
+
+        <div className="container" style={{ marginTop: 'clamp(3rem, 7vh, 5rem)' }}>
+          <div className="section-rule" />
+        </div>
+        <ProjectsSection />
+
+        <div className="container">
+          <div className="section-rule" />
+        </div>
+        <ExperienceSection />
+
+        <div className="container">
+          <div className="section-rule" />
+        </div>
+        <CredentialsSection showProfessional={true} showInterests={false} />
       </main>
     </div>
   );
@@ -200,42 +217,6 @@ function MoviePosterImage({
       alt={`${title} (${year}) theatrical poster`}
       className="reflective-movie__poster"
       loading="lazy"
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
-function AlbumCoverImage({
-  src,
-  title,
-  artist,
-}: {
-  src: string;
-  title: string;
-  artist: string;
-}) {
-  const [failed, setFailed] = useState(false);
-
-  if (failed || !src) {
-    return (
-      <div
-        className="album-swap-card__fallback"
-        role="img"
-        aria-label={`${title} by ${artist} album cover`}
-      >
-        <span className="album-swap-card__fallback-artist">{artist}</span>
-        <span className="album-swap-card__fallback-title">{title}</span>
-      </div>
-    );
-  }
-
-  return (
-    <img
-      src={src}
-      alt={`${title} by ${artist} album cover`}
-      className="album-swap-card__cover"
-      loading="lazy"
-      draggable={false}
       onError={() => setFailed(true)}
     />
   );
@@ -324,6 +305,228 @@ function ScrollMovieCard({
         </article>
       </ReflectiveCard>
     </motion.div>
+  );
+}
+
+const LIGHT_MOTES = [
+  { left: '24%', top: '58%', size: 9, rise: 1 },
+  { left: '34%', top: '44%', size: 6, rise: 1.25 },
+  { left: '42%', top: '62%', size: 11, rise: 0.9 },
+  { left: '49%', top: '52%', size: 14, rise: 1.3 },
+  { left: '55%', top: '46%', size: 8, rise: 1.1 },
+  { left: '62%', top: '60%', size: 10, rise: 1.2 },
+  { left: '70%', top: '48%', size: 7, rise: 0.95 },
+  { left: '38%', top: '36%', size: 5, rise: 1.35 },
+  { left: '58%', top: '35%', size: 6, rise: 1.28 },
+];
+
+function BooksToSkyShowcase({
+  prefersReducedMotion,
+}: {
+  prefersReducedMotion: boolean | null;
+}) {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [booksInteractive, setBooksInteractive] = useState(true);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ['start start', 'end end'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const shouldInteract = latest < 0.42;
+    setBooksInteractive((prev) => (prev === shouldInteract ? prev : shouldInteract));
+  });
+
+  // 1. Favorite Books heading lifts and clears as morph begins
+  const headOpacity = useTransform(scrollYProgress, [0.05, 0.24], [1, 0]);
+  const headY = useTransform(scrollYProgress, [0.05, 0.24], [0, -28]);
+
+  // 2. Bookshelf shrinks and softens after books dissolve into light
+  const shelfScale = useTransform(scrollYProgress, [0.08, 0.58], [1, 0.58]);
+  const shelfY = useTransform(scrollYProgress, [0.08, 0.58], [0, -20]);
+  const shelfOpacity = useTransform(scrollYProgress, [0.36, 0.62], [1, 0]);
+
+  // 3. Deep cobalt-blue sky + center solar bloom emerge behind dissolving bookshelf
+  const skyOpacity = useTransform(scrollYProgress, [0.14, 0.58], [0, 1]);
+  const solarOpacity = useTransform(
+    scrollYProgress,
+    [0.16, 0.44, 0.84],
+    [0, 0.92, 0.25]
+  );
+  const solarScale = useTransform(scrollYProgress, [0.16, 0.84], [0.55, 1.45]);
+
+  // 4. Luminous light motes drifting up from the dissolving pages
+  const motesOpacity = useTransform(
+    scrollYProgress,
+    [0.16, 0.36, 0.66],
+    [0, 0.88, 0]
+  );
+  const motesY = useTransform(scrollYProgress, [0.16, 0.68], [32, -88]);
+
+  // 5. Uploaded anime image emerges from center and expands edge-to-edge
+  const animeOpacity = useTransform(scrollYProgress, [0.32, 0.56], [0, 1]);
+  const animeClip = useTransform(
+    scrollYProgress,
+    [0.32, 0.86],
+    ['inset(30% 34% 30% 34% round 28px)', 'inset(0% 0% 0% 0% round 0px)']
+  );
+  const animeFrameScale = useTransform(scrollYProgress, [0.32, 0.88], [0.72, 1]);
+  const animeImgScale = useTransform(scrollYProgress, [0.32, 0.92], [1.14, 1]);
+
+  if (prefersReducedMotion) {
+    return (
+      <div className="books-sky-reduced">
+        <div className="container">
+          <div className="favorites-group favorites-group--books">
+            <div className="favorites-group__head favorites-group__head--centered">
+              <span className="favorites-group__eyebrow">03 · Reading</span>
+              <h3 className="favorites-group__title">
+                <svg
+                  className="favorites-group__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5Z" />
+                  <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" />
+                </svg>
+                <span>Favorite Books</span>
+              </h3>
+              <p className="favorites-albums-hint">
+                Click any spine to pull it from the shelf and inspect the cover
+              </p>
+            </div>
+
+            <Bookshelf books={FAVORITE_BOOKS} booksPerShelf={6} />
+          </div>
+        </div>
+
+        <motion.div
+          className="books-sky-reduced__scene"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, ease: 'easeOut' }}
+        >
+          <img
+            src="/assets/favorites/anime-sky.jpg"
+            alt="Sunlit blue sky horizon"
+            className="books-sky__image"
+            loading="eager"
+            decoding="async"
+          />
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div ref={stageRef} className="books-sky-stage">
+      <div className="books-sky-sticky">
+        {/* Emerging deep blue sky backdrop */}
+        <motion.div
+          className="books-sky__atmosphere"
+          style={{ opacity: skyOpacity }}
+          aria-hidden="true"
+        />
+
+        {/* Radiant central light connecting dissolving pages to the sky flare */}
+        <motion.div
+          className="books-sky__solar"
+          style={{ opacity: solarOpacity, scale: solarScale }}
+          aria-hidden="true"
+        />
+
+        {/* Luminous page-light motes rising as books dissolve */}
+        <motion.div
+          className="books-sky__motes"
+          style={{ opacity: motesOpacity, y: motesY }}
+          aria-hidden="true"
+        >
+          {LIGHT_MOTES.map((m, idx) => (
+            <span
+              key={idx}
+              className="books-sky__mote"
+              style={{
+                left: m.left,
+                top: m.top,
+                width: `${m.size}px`,
+                height: `${m.size}px`,
+              }}
+            />
+          ))}
+        </motion.div>
+
+        {/* Uploaded anime image expanding from center to full-bleed viewport */}
+        <motion.div
+          className="books-sky__frame"
+          style={{
+            opacity: animeOpacity,
+            clipPath: animeClip,
+            scale: animeFrameScale,
+          }}
+        >
+          <motion.img
+            src="/assets/favorites/anime-sky.jpg"
+            alt="Sunlit blue sky horizon"
+            className="books-sky__image"
+            style={{ scale: animeImgScale }}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+        </motion.div>
+
+        {/* Favorite Books heading + interactive 2-row bookshelf */}
+        <div
+          className="books-sky__shelf-layer"
+          style={{ pointerEvents: booksInteractive ? 'auto' : 'none' }}
+        >
+          <div className="container">
+            <motion.div
+              className="favorites-group__head favorites-group__head--centered"
+              style={{ opacity: headOpacity, y: headY }}
+            >
+              <span className="favorites-group__eyebrow">03 · Reading</span>
+              <h3 className="favorites-group__title">
+                <svg
+                  className="favorites-group__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5Z" />
+                  <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" />
+                </svg>
+                <span>Favorite Books</span>
+              </h3>
+              <p className="favorites-albums-hint">
+                Click any spine to pull it from the shelf and inspect the cover
+              </p>
+            </motion.div>
+
+            <motion.div
+              style={{
+                scale: shelfScale,
+                y: shelfY,
+                opacity: shelfOpacity,
+              }}
+            >
+              <Bookshelf
+                books={FAVORITE_BOOKS}
+                booksPerShelf={6}
+                morphProgress={scrollYProgress}
+              />
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -446,7 +649,7 @@ export function PersonalPage({ onBack, onSwitch }: SubPageProps) {
               </div>
             </div>
 
-            {/* Category 2: Favorite Albums (CardSwap) */}
+            {/* Category 2: Favorite Albums (Interactive Vinyl Album Rail) */}
             <div className="favorites-group favorites-group--albums">
               <div className="favorites-group__head favorites-group__head--centered">
                 <span className="favorites-group__eyebrow">02 · Listening</span>
@@ -466,79 +669,23 @@ export function PersonalPage({ onBack, onSwitch }: SubPageProps) {
                   <span>Favorite Albums</span>
                 </h3>
                 <p className="favorites-albums-hint">
-                  Drag, click a card behind, or use arrow keys to cycle
+                  Drag, swipe, or click any sleeve to spin a preview
                 </p>
               </div>
 
-              <div className="favorites-cardswap-stage">
-                <CardSwap
-                  width={gridMode === 'mobile' ? 265 : 340}
-                  height={gridMode === 'mobile' ? 375 : 460}
-                  cardDistance={gridMode === 'mobile' ? 14 : 22}
-                  verticalDistance={gridMode === 'mobile' ? 15 : 20}
-                  delay={4000}
-                  pauseOnHover={true}
-                  skewAmount={gridMode === 'mobile' ? 2 : 3}
-                >
-                  {FAVORITE_ALBUMS.map((album, idx) => (
-                    <Card key={album.title} customClass="album-swap-card">
-                      <div className="album-swap-card__cover-wrap">
-                        <AlbumCoverImage
-                          src={album.coverUrl}
-                          title={album.title}
-                          artist={album.artist}
-                        />
-                      </div>
-                      <div className="album-swap-card__footer">
-                        <div className="album-swap-card__text">
-                          <h4 className="album-swap-card__title">
-                            {album.title}
-                          </h4>
-                          <p className="album-swap-card__artist">
-                            {album.artist}
-                          </p>
-                        </div>
-                        <span className="album-swap-card__index">
-                          {String(idx + 1).padStart(2, '0')} /{' '}
-                          {String(FAVORITE_ALBUMS.length).padStart(2, '0')}
-                        </span>
-                      </div>
-                    </Card>
-                  ))}
-                </CardSwap>
-              </div>
+              <AlbumRail albums={FAVORITE_ALBUMS} autoplayMs={4000} />
             </div>
 
-            {/* Category 3: Favorite Books (Interactive 3D Bookshelf) */}
-            <div className="favorites-group favorites-group--books">
-              <div className="favorites-group__head favorites-group__head--centered">
-                <span className="favorites-group__eyebrow">03 · Reading</span>
-                <h3 className="favorites-group__title">
-                  <svg
-                    className="favorites-group__icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5Z" />
-                    <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" />
-                  </svg>
-                  <span>Favorite Books</span>
-                </h3>
-                <p className="favorites-albums-hint">
-                  Click any spine to pull it from the shelf and inspect the cover
-                </p>
-              </div>
-
-              <Bookshelf
-                books={FAVORITE_BOOKS}
-                booksPerShelf={6}
-              />
-            </div>
           </section>
         </div>
+
+        {/* Category 3: Favorite Books -> Pinned Scroll Morph into Uploaded Anime Sky */}
+        <section aria-label="Favorite Books and Horizon Transition">
+          <div className="container">
+            <div className="books-sky-divider" aria-hidden="true" />
+          </div>
+          <BooksToSkyShowcase prefersReducedMotion={prefersReducedMotion} />
+        </section>
       </main>
     </div>
   );
