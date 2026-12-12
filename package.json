@@ -11,8 +11,10 @@
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.4.0",
     "@hugeicons/react": "^1.1.10",
+    "@types/matter-js": "^0.20.2",
     "gsap": "^3.12.5",
     "lenis": "^1.1.18",
+    "matter-js": "^0.20.0",
     "motion": "^15.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

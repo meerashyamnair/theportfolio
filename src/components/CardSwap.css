@@ -1,0 +1,122 @@
+.card-swap-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 2rem;
+}
+
+.card-swap-container {
+  position: relative;
+  perspective: 1100px;
+  perspective-origin: 50% 45%;
+  overflow: visible;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card-swap-container:focus-visible {
+  box-shadow: 0 0 0 1px rgba(196, 164, 119, 0.45);
+  border-radius: 16px;
+}
+
+.card-swap-parallax {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.card-swap__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 14px;
+  border: 1px solid rgba(239, 233, 223, 0.16);
+  background: linear-gradient(
+    180deg,
+    rgba(24, 21, 18, 0.96) 0%,
+    rgba(12, 10, 9, 0.98) 100%
+  );
+  box-shadow:
+    0 26px 56px -14px rgba(0, 0, 0, 0.86),
+    0 8px 20px -4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 248, 235, 0.14);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  cursor: grab;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card-swap__card:hover {
+  border-color: rgba(196, 164, 119, 0.4);
+}
+
+.card-swap__card:active {
+  cursor: grabbing;
+}
+
+.card-swap-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background-color: rgba(18, 16, 14, 0.78);
+}
+
+.card-swap-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  background-color: transparent;
+  color: var(--ink-ivory);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.card-swap-ctrl-btn:hover,
+.card-swap-ctrl-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  outline: none;
+}
+
+.card-swap-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.card-swap-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: rgba(239, 233, 223, 0.24);
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.card-swap-dot.is-active {
+  background-color: var(--accent);
+  transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-swap__card {
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+}

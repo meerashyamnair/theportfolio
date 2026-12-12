@@ -38,6 +38,31 @@ export interface CertificationItem {
   issuer: string;
 }
 
+export interface FavoriteMovie {
+  title: string;
+  year: string;
+  posterUrl: string;
+}
+
+export interface FavoriteAlbum {
+  title: string;
+  artist: string;
+  coverUrl: string;
+}
+
+export interface FavoriteBook {
+  id: string;
+  title: string;
+  author: string;
+  coverUrl: string;
+  spineColor: string;
+  textColor?: string;
+  thickness?: number;
+  heightOffset?: number;
+  quote?: string;
+  description?: string;
+}
+
 export const PROFILE = {
   name: 'MEERA S NAIR',
   role: 'Computer Science & Engineering Student',
@@ -326,5 +351,189 @@ export const INTERESTS = [
   {
     title: 'Real-Time System Architecture',
     tag: 'Concurrency',
+  },
+];
+
+/* =========================================================
+   PERSONAL PAGE · MY FAVORITES (Easy to customize)
+   Replace titles, years/artists, and image paths or URLs below.
+   ========================================================= */
+export const FAVORITE_MOVIES: FavoriteMovie[] = [
+  {
+    title: 'Iruvar',
+    year: '1997',
+    posterUrl: '/assets/favorites/iruvar.jpg',
+  },
+  {
+    title: 'Dead Poets Society',
+    year: '1989',
+    posterUrl: '/assets/favorites/dead-poets-society.png',
+  },
+  {
+    title: 'Dial M for Murder',
+    year: '1954',
+    posterUrl: '/assets/favorites/dial-m-for-murder.jpg',
+  },
+  {
+    title: 'Project Hail Mary',
+    year: '2026',
+    posterUrl: '/assets/favorites/project-hail-mary.jpg',
+  },
+];
+
+export const FAVORITE_ALBUMS: FavoriteAlbum[] = [
+  {
+    title: 'you seem pretty sad for a girl so in love',
+    artist: 'Olivia Rodrigo',
+    coverUrl: '/assets/favorites/album-olivia-rodrigo.jpg',
+  },
+  {
+    title: 'Harry Styles',
+    artist: 'Harry Styles',
+    coverUrl: '/assets/favorites/album-harry-styles.png',
+  },
+  {
+    title: 'For Your Eyez Only',
+    artist: 'J. Cole',
+    coverUrl: '/assets/favorites/album-for-your-eyez-only.jpg',
+  },
+  {
+    title: 'Blonde',
+    artist: 'Frank Ocean',
+    coverUrl: '/assets/favorites/album-blonde.jpg',
+  },
+  {
+    title: 'The Stranger',
+    artist: 'Billy Joel',
+    coverUrl: '/assets/favorites/album-the-stranger.jpg',
+  },
+  {
+    title: 'Graduation',
+    artist: 'Kanye West',
+    coverUrl: '/assets/favorites/album-graduation.jpg',
+  },
+];
+
+export const FAVORITE_BOOKS: FavoriteBook[] = [
+  {
+    id: 'silent-patient',
+    title: 'The Silent Patient',
+    author: 'Alex Michaelides',
+    coverUrl: '/assets/favorites/book-silent-patient.jpg',
+    spineColor: '#5c2123',
+    textColor: '#f3e7d1',
+    thickness: 56,
+    heightOffset: 6,
+    quote: 'Remember, love that doesn’t include honesty doesn’t deserve to be called love.',
+  },
+  {
+    id: 'normal-people',
+    title: 'Normal People',
+    author: 'Sally Rooney',
+    coverUrl: '/assets/favorites/book-normal-people.jpg',
+    spineColor: '#6c7224',
+    textColor: '#f7f3e3',
+    thickness: 46,
+    heightOffset: 12,
+    quote: 'Life offers up these moments of joy despite everything.',
+  },
+  {
+    id: 'the-bell-jar',
+    title: 'The Bell Jar',
+    author: 'Sylvia Plath',
+    coverUrl: '/assets/favorites/book-bell-jar.jpg',
+    spineColor: '#3a2234',
+    textColor: '#f0dfec',
+    thickness: 46,
+    heightOffset: 14,
+    quote: 'I took a deep breath and listened to the old brag of my heart. I am, I am, I am.',
+  },
+  {
+    id: 'norwegian-wood',
+    title: 'Norwegian Wood',
+    author: 'Haruki Murakami',
+    coverUrl: '/assets/favorites/book-norwegian-wood.jpg',
+    spineColor: '#1f4434',
+    textColor: '#f1ebe0',
+    thickness: 50,
+    heightOffset: 8,
+    quote: 'If you only read the books that everyone else is reading, you can only think what everyone else is thinking.',
+  },
+  {
+    id: 'song-of-achilles',
+    title: 'The Song of Achilles',
+    author: 'Madeline Miller',
+    coverUrl: '/assets/favorites/book-song-of-achilles.jpg',
+    spineColor: '#154756',
+    textColor: '#f2d699',
+    thickness: 54,
+    heightOffset: 4,
+    quote: 'He is half of my soul, as the poets say.',
+  },
+  {
+    id: 'restore-me',
+    title: 'Restore Me',
+    author: 'Tahereh Mafi',
+    coverUrl: '/assets/favorites/book-restore-me.jpg',
+    spineColor: '#364550',
+    textColor: '#eef4f7',
+    thickness: 48,
+    heightOffset: 10,
+    quote: 'I cannot revert back to another version of myself. I will not shatter, not again, in the wake of an emotional earthquake.',
+  },
+  {
+    id: 'prisoner-of-azkaban',
+    title: 'Harry Potter and the Prisoner of Azkaban',
+    author: 'J.K. Rowling',
+    coverUrl: '/assets/favorites/book-prisoner-azkaban.jpg',
+    spineColor: '#44245a',
+    textColor: '#f4d390',
+    thickness: 60,
+    heightOffset: 0,
+    quote: 'I solemnly swear that I am up to no good.',
+  },
+  {
+    id: 'court-of-mist-and-fury',
+    title: 'A Court of Mist and Fury',
+    author: 'Sarah J. Maas',
+    coverUrl: '/assets/favorites/book-acomaf.jpg',
+    spineColor: '#163759',
+    textColor: '#e8f1fa',
+    thickness: 58,
+    heightOffset: 2,
+    quote: 'To the stars who listen—and the dreams that are answered.',
+  },
+  {
+    id: 'seven-husbands-evelyn-hugo',
+    title: 'The Seven Husbands of Evelyn Hugo',
+    author: 'Taylor Jenkins Reid',
+    coverUrl: '/assets/favorites/book-evelyn-hugo.jpg',
+    spineColor: '#124a2e',
+    textColor: '#f4ecd6',
+    thickness: 56,
+    heightOffset: 4,
+    quote: 'Never let anyone make you feel ordinary.',
+  },
+  {
+    id: 'daisy-jones-and-the-six',
+    title: 'Daisy Jones & The Six',
+    author: 'Taylor Jenkins Reid',
+    coverUrl: '/assets/favorites/book-daisy-jones.jpg',
+    spineColor: '#613127',
+    textColor: '#f5eae0',
+    thickness: 52,
+    heightOffset: 8,
+    quote: 'Passion is... it’s fire. And fire is great, man. But we’re made of water. Water is how we keep living. Water is what we need to survive.',
+  },
+  {
+    id: 'hound-of-the-baskervilles',
+    title: 'The Hound of the Baskervilles',
+    author: 'Arthur Conan Doyle',
+    coverUrl: '/assets/favorites/book-hound-baskervilles.jpg',
+    spineColor: '#761b18',
+    textColor: '#ecd08c',
+    thickness: 54,
+    heightOffset: 10,
+    quote: 'The world is full of obvious things which nobody by any chance ever observes.',
   },
 ];

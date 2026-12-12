@@ -1,0 +1,93 @@
+.reflective-card-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.reflective-card-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(239, 233, 223, 0.14);
+  box-shadow:
+    0 20px 44px -14px rgba(0, 0, 0, 0.78),
+    0 4px 14px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 248, 235, 0.16);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  will-change: transform;
+}
+
+.reflective-card-container:hover,
+.reflective-card-container:focus-within {
+  border-color: rgba(196, 164, 119, 0.42);
+  box-shadow:
+    0 28px 58px -14px rgba(0, 0, 0, 0.88),
+    0 8px 24px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 248, 235, 0.24);
+}
+
+.reflective-noise {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.reflective-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.reflective-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.reflective-border {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 250, 240, 0.34) 0%,
+    rgba(196, 164, 119, 0.18) 38%,
+    rgba(239, 233, 223, 0.04) 68%,
+    rgba(255, 248, 235, 0.22) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.reflective-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reflective-card-container {
+    transition: border-color 0.2s ease;
+  }
+}

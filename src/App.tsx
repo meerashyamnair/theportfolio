@@ -16,6 +16,7 @@ import { Navbar } from './components/Navbar';
 import FlipCard from './components/FlipCard';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
+import { PersonalPage, ProfessionalPage } from './components/RoutePages';
 import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -60,6 +61,27 @@ export function App() {
   const [showNavbar, setShowNavbar] = useState(false);
   const [ditherActive, setDitherActive] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
+  const [route, setRoute] = useState<string>(() => {
+    const p = window.location.pathname;
+    return p === '/professional' || p === '/personal' ? p : '/';
+  });
+
+  const navigateRoute = useCallback((nextPath: '/' | '/professional' | '/personal') => {
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setRoute(nextPath);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const p = window.location.pathname;
+      setRoute(p === '/professional' || p === '/personal' ? p : '/');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const handleCanvasReady = useCallback(() => {
     setCanvasReady(true);
@@ -118,6 +140,8 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (route !== '/') return;
+
     const lenis = new Lenis({
       duration: 1.3,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -256,7 +280,25 @@ export function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [updateLogoFlight]);
+  }, [route, updateLogoFlight]);
+
+  if (route === '/professional') {
+    return (
+      <ProfessionalPage
+        onBack={() => navigateRoute('/')}
+        onSwitch={() => navigateRoute('/personal')}
+      />
+    );
+  }
+
+  if (route === '/personal') {
+    return (
+      <PersonalPage
+        onBack={() => navigateRoute('/')}
+        onSwitch={() => navigateRoute('/professional')}
+      />
+    );
+  }
 
   return (
     <div className="portfolio-root">
@@ -484,7 +526,7 @@ export function App() {
           </div>
           <HeroSection onNavigate={navigateTo} />
           <div className="section-rule" />
-          <AboutSection />
+          <AboutSection onNavigateRoute={navigateRoute} />
           <div className="container">
             <div className="section-rule" />
           </div>
