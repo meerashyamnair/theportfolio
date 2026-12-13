@@ -30,39 +30,49 @@ gsap.registerPlugin(ScrollTrigger);
 interface SubPageProps {
   onBack: () => void;
   onSwitch: () => void;
+  ditherReady?: boolean;
 }
 
-function SubPageDither() {
+function SubPageDither({ ready = true }: { ready?: boolean }) {
   return (
     <div
       className="subpage-dither-bg"
-      style={{ opacity: 0.45 }}
+      style={{
+        opacity: ready ? 0.45 : 0,
+        transition: 'opacity 0.45s ease',
+      }}
       aria-hidden="true"
     >
-      <Dither
-        waveColor="#858585"
-        backgroundColor="transparent"
-        ditherMode="bayer"
-        colorNum={5}
-        pixelSize={3}
-        waveSpeed={0.025}
-        waveFrequency={2.5}
-        waveAmplitude={0.2}
-        contrast={0.75}
-        brightness={-0.03}
-        enableMouseInteraction={true}
-        mouseEffect="ripple"
-        mouseRadius={0.45}
-        mouseStrength={0.7}
-        trail={0.4}
-        clickRipple={true}
-        paused={false}
-      />
+      {ready ? (
+        <Dither
+          waveColor="#858585"
+          backgroundColor="transparent"
+          ditherMode="bayer"
+          colorNum={5}
+          pixelSize={3}
+          waveSpeed={0.025}
+          waveFrequency={2.5}
+          waveAmplitude={0.2}
+          contrast={0.75}
+          brightness={-0.03}
+          enableMouseInteraction={true}
+          mouseEffect="ripple"
+          mouseRadius={0.45}
+          mouseStrength={0.7}
+          trail={0.4}
+          clickRipple={true}
+          paused={false}
+        />
+      ) : null}
     </div>
   );
 }
 
-export function ProfessionalPage({ onBack, onSwitch }: SubPageProps) {
+export function ProfessionalPage({
+  onBack,
+  onSwitch,
+  ditherReady = true,
+}: SubPageProps) {
   const pageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -109,7 +119,7 @@ export function ProfessionalPage({ onBack, onSwitch }: SubPageProps) {
   return (
     <div className="editorial-subpage" ref={pageRef}>
       <div className="ambient-grain" aria-hidden="true" />
-      <SubPageDither />
+      <SubPageDither ready={ditherReady} />
 
       <header className="editorial-subpage__nav">
         <button type="button" className="subpage-btn" onClick={onBack}>
@@ -530,7 +540,11 @@ function BooksToSkyShowcase({
   );
 }
 
-export function PersonalPage({ onBack, onSwitch }: SubPageProps) {
+export function PersonalPage({
+  onBack,
+  onSwitch,
+  ditherReady = true,
+}: SubPageProps) {
   const moviesGridRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const [gridMode, setGridMode] = useState<MovieGridMode>(getMovieGridMode);
@@ -555,7 +569,7 @@ export function PersonalPage({ onBack, onSwitch }: SubPageProps) {
   return (
     <div className="editorial-subpage">
       <div className="ambient-grain" aria-hidden="true" />
-      <SubPageDither />
+      <SubPageDither ready={ditherReady} />
 
       <header className="editorial-subpage__nav">
         <button type="button" className="subpage-btn" onClick={onBack}>
@@ -675,7 +689,6 @@ export function PersonalPage({ onBack, onSwitch }: SubPageProps) {
 
               <AlbumRail albums={FAVORITE_ALBUMS} autoplayMs={4000} />
             </div>
-
           </section>
         </div>
 

@@ -9,26 +9,27 @@ interface SignatureLetterSpec {
   x2: number;
   image: string;
   alt: string;
+  objectPosition?: string;
 }
 
 const SIG_VIEWBOX_W = 1024;
 
-// Pixel-aligned x-spans of each letter in "meerashyamnair" from public/assets/signature.jpg
+// Pixel-aligned x-spans and curated character portraits for "meerashyamnair"
 const SIGNATURE_LETTERS: SignatureLetterSpec[] = [
-  { char: 'm', x1: 24, x2: 180, image: '/assets/meera-profile.jpg', alt: 'Meera S Nair portrait' },
-  { char: 'e', x1: 180, x2: 232, image: '/assets/hands-closeup.jpg', alt: 'Creation of Adam hands close-up' },
-  { char: 'e', x1: 232, x2: 278, image: '/assets/creation-of-adam.jpg', alt: 'The Creation of Adam fresco' },
-  { char: 'r', x1: 278, x2: 336, image: '/assets/favorites/anime-sky.jpg', alt: 'Sunlit blue sky horizon' },
-  { char: 'a', x1: 336, x2: 400, image: '/assets/favorites/iruvar.jpg', alt: 'Iruvar film still' },
-  { char: 's', x1: 400, x2: 434, image: '/assets/favorites/dead-poets-society.png', alt: 'Dead Poets Society' },
-  { char: 'h', x1: 434, x2: 514, image: '/assets/favorites/dial-m-for-murder.jpg', alt: 'Dial M for Murder' },
-  { char: 'y', x1: 514, x2: 558, image: '/assets/favorites/project-hail-mary.jpg', alt: 'Project Hail Mary' },
-  { char: 'a', x1: 558, x2: 614, image: '/assets/favorites/album-olivia-rodrigo.jpg', alt: 'you seem pretty sad for a girl so in love album cover' },
-  { char: 'm', x1: 614, x2: 744, image: '/assets/favorites/album-harry-styles.png', alt: 'Harry Styles album cover' },
-  { char: 'n', x1: 744, x2: 826, image: '/assets/favorites/album-for-your-eyez-only.jpg', alt: '4 Your Eyez Only album cover' },
-  { char: 'a', x1: 826, x2: 890, image: '/assets/favorites/album-blonde.jpg', alt: 'Blonde album cover' },
-  { char: 'i', x1: 890, x2: 948, image: '/assets/favorites/album-the-stranger.jpg', alt: 'The Stranger album cover' },
-  { char: 'r', x1: 948, x2: 1004, image: '/assets/favorites/album-graduation.jpg', alt: 'Graduation album cover' },
+  { char: 'm', x1: 24, x2: 180, image: '/assets/signature-chars/01-m-maki-zenin.png', alt: 'Maki Zenin', objectPosition: '50% 42%' },
+  { char: 'e', x1: 180, x2: 232, image: '/assets/signature-chars/02-e-eren-yeager.png', alt: 'Eren Yeager', objectPosition: '42% 38%' },
+  { char: 'e', x1: 232, x2: 278, image: '/assets/signature-chars/03-e-erwin-smith.png', alt: 'Erwin Smith', objectPosition: '50% 35%' },
+  { char: 'r', x1: 278, x2: 336, image: '/assets/signature-chars/04-r-rhysand.png', alt: 'Rhysand', objectPosition: '42% 30%' },
+  { char: 'a', x1: 336, x2: 400, image: '/assets/signature-chars/05-a-arthur-morgan.png', alt: 'Arthur Morgan', objectPosition: '52% 28%' },
+  { char: 's', x1: 400, x2: 434, image: '/assets/signature-chars/06-s-simba.webp', alt: 'Simba', objectPosition: '50% 20%' },
+  { char: 'h', x1: 434, x2: 514, image: '/assets/signature-chars/07-h-harry-styles.jpg', alt: 'Harry Styles', objectPosition: '50% 12%' },
+  { char: 'y', x1: 514, x2: 558, image: '/assets/signature-chars/08-y-yelena-belova.jpg', alt: 'Yelena Belova (Marvel)', objectPosition: '50% 18%' },
+  { char: 'a', x1: 558, x2: 614, image: '/assets/signature-chars/09-a-aaron-warner.webp', alt: 'Aaron Warner', objectPosition: '50% 24%' },
+  { char: 'm', x1: 614, x2: 744, image: '/assets/signature-chars/10-m-miles-morales.webp', alt: 'Miles Morales', objectPosition: '50% 22%' },
+  { char: 'n', x1: 744, x2: 826, image: '/assets/signature-chars/11-n-toothless.webp', alt: 'Night Fury (Toothless)', objectPosition: '52% 28%' },
+  { char: 'a', x1: 826, x2: 890, image: '/assets/signature-chars/12-a-anakin-skywalker.webp', alt: 'Anakin Skywalker', objectPosition: '50% 14%' },
+  { char: 'i', x1: 890, x2: 948, image: '/assets/signature-chars/13-i-tony-stark.jpg', alt: 'Tony Stark', objectPosition: '50% 14%' },
+  { char: 'r', x1: 948, x2: 1004, image: '/assets/signature-chars/14-r-ryland-grace.jpg', alt: 'Ryland Grace', objectPosition: '50% 20%' },
 ];
 
 /**
@@ -227,6 +228,11 @@ export function PageEndSignature() {
                   src={activeLetter.image}
                   alt={activeLetter.alt}
                   className="page-end-signature__popup-img"
+                  style={
+                    activeLetter.objectPosition
+                      ? { objectPosition: activeLetter.objectPosition }
+                      : undefined
+                  }
                   decoding="async"
                 />
               </motion.div>
